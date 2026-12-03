@@ -19,7 +19,8 @@
       "node_modules/playwright-core/lib/server/registry/oopDownloadBrowserMain.js"
     ],
     "assets": [
-      "whois-servers.json"
+      "whois-servers.json",
+      "node_modules/playwright-core/browsers.json"
     ],
     "outputPath": "dist"
   },
