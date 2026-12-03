@@ -19,14 +19,15 @@
       "node_modules/playwright-core/lib/server/registry/oopDownloadBrowserMain.js"
     ],
     "assets": [
-      "whois-servers.json"
+      "whois-servers.json",
+      "node_modules/playwright-core/browsers.json"
     ],
     "outputPath": "dist"
   },
   "dependencies": {
     "express": "^4.18.2",
     "open": "^11.0.0",
-    "playwright": "1.52.0",
+    "playwright": "1.61.0",
     "psl": "^1.15.0"
   },
   "devDependencies": {

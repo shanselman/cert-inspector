@@ -1,4 +1,7 @@
 const express = require('express');
+// Older Node 18 binaries produced by pkg do not expose WebCrypto globally;
+// Playwright 1.61's bundled PKCE helper otherwise falls back to dynamic import.
+if (!globalThis.crypto) globalThis.crypto = require('node:crypto').webcrypto;
 const { chromium } = require('playwright');
 const dns = require('dns').promises;
 const tls = require('tls');
@@ -964,6 +967,7 @@ process.on('uncaughtException', async (error) => {
 });
 
 process.on('unhandledRejection', async (reason) => {
+  console.error(reason && reason.stack ? reason.stack : reason);
   await pauseOnError(`Unhandled promise rejection: ${reason}`);
 });
 
